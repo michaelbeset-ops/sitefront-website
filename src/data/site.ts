@@ -429,19 +429,6 @@ export const projecten = [
     alt: 'De nieuwe website van lunchroom Donker & Blond in Etten-Leur.',
   },
   {
-    sleutel: 'hajdari-boten',
-    stack: [] as string[],
-    naam: 'Hajdari Boot en Polyester Service',
-    domein: 'binnenkort online',
-    url: null as string | null,
-    soort: 'Website',
-    status: 'preview' as const,
-    tekst:
-      'Boot- en polyesterservice in Kerkdriel. Schadeherstel, lakwerk, polijsten, onderwaterschip en polyesterwerk, met schade doorgeven via de site.',
-    feit: 'Binnenkort live',
-    alt: 'De nieuwe website van Hajdari Boot en Polyester Service in Kerkdriel.',
-  },
-  {
     sleutel: 'het-handelshuis',
     stack: [] as string[],
     naam: 'Het Handelshuis',
