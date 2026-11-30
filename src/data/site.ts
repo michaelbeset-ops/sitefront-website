@@ -330,12 +330,10 @@ export const projecten = [
     sleutel: 'kastvanklaas',
     stack: [] as string[],
     naam: 'Kast van Klaas',
-    // Nog geen link: kastvanklaas.nl wijst op dit moment nog naar de oude
-    // WordPress-site. Zonder url is de kaart geen link, en dat is hier de
-    // bedoeling: de nieuwe site is er wel, maar staat nog niet op het
-    // eigen domein.
     domein: 'kastvanklaas.nl',
-    url: null as string | null,
+    // Met www: daar staat de site sinds 7 november 2026.
+    url: 'https://www.kastvanklaas.nl/' as string | null,
+    verslag: '/werk/kastvanklaas/',
     soort: 'Website',
     tekst:
       'Oude kasten van teakhout uit India, persoonlijk uitgezocht door Klaas Hoekstra en rechtstreeks geimporteerd. Zestig tot meer dan honderd jaar oud, en elke kast is een ander exemplaar.',
@@ -349,6 +347,7 @@ export const projecten = [
     domein: 'beicouture.nl',
     // Met www: beicouture.nl stuurt met een 301 door naar www.
     url: 'https://www.beicouture.nl/',
+    verslag: '/werk/bei-couture/',
     soort: 'Website',
     tekst:
       'Bruidsatelier aan de Hoogstraat in Rotterdam. Bruidsjurken op maat, trouwjurken vermaken en jurken voor bruidsmoeder, bruidsmeisjes en bruidsjonkers, gemaakt door Bei zelf.',
@@ -397,6 +396,7 @@ export const projecten = [
     naam: 'Teakhuis',
     domein: 'teakhuis.nl',
     url: 'https://teakhuis.nl' as string | null,
+    verslag: '/werk/teakhuis/',
     soort: 'Website met webshop',
     tekst:
       'Handgemaakte teakhouten meubels van duurzaam hout. Kiezen uit de collectie of een meubel op maat laten tekenen, zonder meerprijs.',
@@ -870,5 +870,232 @@ export const zbn = {
     scores: { performance: 97, toegankelijkheid: 100, praktijk: 100, seo: 100 },
     lcp: '2,4 s',
     cls: '0,000',
+  },
+};
+
+/**
+ * De verslagen van Kast van Klaas, Bei Couture en Teakhuis, op
+ * /werk/kastvanklaas/, /werk/bei-couture/ en /werk/teakhuis/. Zelfde opzet
+ * als het verslag van ZBN, gelezen door src/components/Verslag.astro.
+ *
+ * Herkomst van de cijfers (30 november 2026):
+ * - Kast van Klaas: kasten, foto's en oude URL's geteld in de repo
+ *   michaelbeset-ops/kastvanklaas (src/content/kasten, src/data/oude-urls.json,
+ *   src/lib/redirects.mjs). Klikken uit Google Search Console, 31 oktober t/m
+ *   27 november, met toestemming van Michael openbaar. PageSpeed Insights mobiel
+ *   op de live homepage, 30 november.
+ * - Bei Couture: pagina's en doorverwijzingen uit de repo
+ *   (src/data/diensten.ts, astro.config.mjs). Indexering uit Search Console,
+ *   30 november. PageSpeed Insights mobiel op de live homepage, 30 november.
+ * - Teakhuis: producten en oude adressen uit de repo (LIVEGANG.md B1 en B4,
+ *   src/data/oude-adressen.json). Lighthouse mobiel bij de oplevering.
+ * Nooit met een schatting vullen.
+ */
+export const verslagen = {
+  kastvanklaas: {
+    pad: '/werk/kastvanklaas/',
+    naam: 'Kast van Klaas',
+    site: 'https://www.kastvanklaas.nl/',
+    domein: 'www.kastvanklaas.nl',
+    soort: 'Website',
+    gebouwd: 'Astro en Tailwind',
+    label: 'Website, in opdracht gebouwd',
+    h1: 'Kast van Klaas: elke kast een eigen pagina',
+    title: 'Kast van Klaas Leiden, site voor India-kasten',
+    description:
+      'De nieuwe site van Kast van Klaas in Leiden: 212 kasten met een eigen pagina, drie talen, 283 oude adressen doorgestuurd en 106 klikken uit Google in de eerste weken.',
+    kort:
+      'Oude kasten van teakhout uit India, persoonlijk uitgezocht door Klaas Hoekstra en verkocht vanuit de winkel op de Kaasmarkt in Leiden. De oude WordPress-winkel moest weg, zonder dat de kasten uit Google verdwenen.',
+    beeldAlt: 'De homepage van www.kastvanklaas.nl met een oude India-kast in beeld.',
+    onderschrift: 'Op de foto’s staan de kasten zelf, geen stockbeelden.',
+    resultaat: {
+      cijfer: '106 klikken uit Google',
+      periode: 'in de eerste drie weken na de livegang',
+      toelichting:
+        'Gemeten in Search Console van 31 oktober tot en met 27 november; de nieuwe site staat sinds 7 november live. Ook op de kasten zelf, zoals servieskasten en vitrinekasten, en niet alleen op de naam van de winkel.',
+    },
+    opdracht: [
+      'Kast van Klaas had een WordPress-site met een WooCommerce-winkel. Elke kast is uniek: is hij verkocht, dan komt er geen tweede. Daardoor stonden er honderden adressen in Google, van kasten, categorieen en tags, en juist die adressen brachten bezoekers binnen.',
+      'De opdracht was een site die rustiger en sneller is, die Klaas zelf kan bijhouden, en waarbij niets van wat Google al kende verloren gaat.',
+    ],
+    keuzes: [
+      {
+        titel: 'Elk oud adres doet nog iets',
+        tekst:
+          'De oude winkel had 438 adressen. Wat als pagina terugkomt, staat op hetzelfde adres. De andere 283 sturen door naar de pagina die er het dichtst bij ligt. Een script controleert bij elke wijziging of geen enkel oud adres op een foutpagina uitkomt.',
+      },
+      {
+        titel: 'Verkocht blijft online',
+        tekst:
+          'Van de 212 kasten zijn er 146 verkocht. Die pagina’s blijven staan, met een knop om Klaas te vragen of er iets vergelijkbaars binnenkomt. Wie op een oude zoekterm binnenkomt, vindt zo toch de weg naar de winkel.',
+      },
+      {
+        titel: 'Klaas beheert zelf',
+        tekst:
+          'Een nieuwe kast zet Klaas er zelf op via een eenvoudig beheerscherm: foto’s, maten, prijs, en op verkocht zetten. Elke kast is een los bestand, dus er staat geen database achter die kan vastlopen.',
+      },
+      {
+        titel: 'Drie talen',
+        tekst:
+          'Voor bezoekers van over de grens staat de site ook in het Duits en het Engels, met per taal een eigen adres. Zo laat Google de juiste versie aan de juiste zoeker zien.',
+      },
+      {
+        titel: 'Reserveren in plaats van afrekenen',
+        tekst:
+          'Een kast van honderd jaar oud koop je niet blind. De winkelmand is vervangen door een knop om een kast te reserveren of een vraag te stellen, en daarna loopt het contact via Klaas zelf.',
+      },
+    ],
+    techniek: {
+      stack: ['Astro', 'Tailwind CSS', 'GitHub Pages', 'Sveltia CMS'],
+      waarom:
+        'Statische pagina’s, ook voor ruim duizend pagina’s in drie talen. Er draait geen server en geen database, dus geen updates en geen hacks. De bezoekersstatistiek werkt zonder cookies, dus er is geen cookiemelding nodig.',
+    },
+    meting: {
+      tekst: 'Gemeten op 30 november 2026 op de live homepage, mobiel, met PageSpeed Insights van Google.',
+      scores: [
+        { label: 'Prestaties', waarde: 100 },
+        { label: 'SEO', waarde: 100 },
+      ],
+      extra: 'Grootste element in beeld na 1,7 s.',
+    },
+    afsluiter: 'De kasten staan online. Kijk rond voordat je naar de Kaasmarkt gaat.',
+  },
+
+  'bei-couture': {
+    pad: '/werk/bei-couture/',
+    naam: 'Bei Couture',
+    site: 'https://www.beicouture.nl/',
+    domein: 'www.beicouture.nl',
+    soort: 'Website',
+    gebouwd: 'Astro en Tailwind',
+    label: 'Website, in opdracht gebouwd',
+    h1: 'Bei Couture: van gehackte site naar een schoon atelier',
+    title: 'Bei Couture Rotterdam, site voor een bruidsatelier',
+    description:
+      'De nieuwe site van bruidsatelier Bei Couture in Rotterdam: de gehackte WordPress-site vervangen, zes dienstpagina’s, een afspraakvragenlijst via WhatsApp en alle pagina’s in Google.',
+    kort:
+      'Bruidsatelier aan de Hoogstraat in Rotterdam. Bei maakt bruidsjurken op maat, vermaakt trouwjurken en kleedt het hele gezelschap. De oude site was gehackt en moest helemaal opnieuw.',
+    beeldAlt: 'De homepage van www.beicouture.nl met een bruidsjurk uit het atelier.',
+    onderschrift: 'Met foto’s uit het atelier en van bruiden zelf.',
+    resultaat: {
+      cijfer: '13 van 13 pagina’s',
+      periode: 'staan in Google, binnen een maand',
+      toelichting:
+        'Gecontroleerd in Search Console op 30 november. De spampagina’s die hackers op de oude site hadden gezet, geven nu een foutpagina, zodat Google ze vergeet.',
+    },
+    opdracht: [
+      'De oude WordPress-site van Bei Couture was gehackt. Er stonden pagina’s op over casinospellen die niemand van het atelier had gemaakt, en de hosting was kapot.',
+      'Daarom een nieuwe site, en meteen een betere: duidelijk wat Bei doet, voor wie, en hoe je een afspraak maakt. Zonder dat er weer iets is dat gehackt kan worden.',
+    ],
+    keuzes: [
+      {
+        titel: 'Een pagina per vraag',
+        tekst:
+          'Een bruid die haar jurk wil laten vermaken zoekt iets anders dan een moeder die een jurk zoekt. Er zijn zes dienstpagina’s, van bruidsjurk op maat tot bruidsmeisjes en bruidsjonkers, elk met de vragen die daarbij horen.',
+      },
+      {
+        titel: 'Afspraak via WhatsApp',
+        tekst:
+          'Een paar vragen over de datum, de jurk en wat er moet gebeuren, en de site zet er een WhatsApp-bericht van klaar. Bei krijgt meteen de informatie die ze nodig heeft, en er wordt niets opgeslagen.',
+      },
+      {
+        titel: 'Oude adressen netjes afgesloten',
+        tekst:
+          'De echte pagina’s van de oude site sturen door naar hun nieuwe plek. De spampagina’s niet: die geven bewust een foutpagina, want doorsturen zou ze juist in leven houden.',
+      },
+      {
+        titel: 'Zelf teksten aanpassen',
+        tekst:
+          'Bei kan met een wachtwoord zelf teksten en foto’s wijzigen. Er draait geen WordPress meer en er zijn geen plugins die bijgewerkt moeten worden.',
+      },
+      {
+        titel: 'Geen cookies',
+        tekst: 'Geen trackers, geen advertentiescripts en geen cookiemelding. De site laadt alleen wat er op de pagina staat.',
+      },
+    ],
+    techniek: {
+      stack: ['Astro', 'Tailwind CSS', 'GitHub Pages'],
+      waarom:
+        'Statische HTML, zonder database en zonder WordPress of plugins. Juist na een hack is dat de grootste winst, want er is veel minder om in te breken.',
+    },
+    meting: {
+      tekst: 'Gemeten op 30 november 2026 op de live homepage, mobiel, met PageSpeed Insights van Google.',
+      scores: [
+        { label: 'Prestaties', waarde: 100 },
+        { label: 'SEO', waarde: 100 },
+      ],
+      extra: 'Grootste element in beeld na 0,9 s.',
+    },
+    afsluiter: 'Het atelier staat online. Kijk wat Bei maakt voordat je een afspraak plant.',
+  },
+
+  teakhuis: {
+    pad: '/werk/teakhuis/',
+    naam: 'Teakhuis',
+    site: 'https://teakhuis.nl/',
+    domein: 'teakhuis.nl',
+    soort: 'Website met offertelijst',
+    gebouwd: 'Astro en Tailwind',
+    label: 'Website, in opdracht gebouwd',
+    h1: 'Teakhuis: een meubelcatalogus waar je je eigen maat kiest',
+    title: 'Teakhuis, site voor teakhouten meubels op maat',
+    description:
+      'De nieuwe site van Teakhuis: 400 teakhouten meubels met eigen maat en houtkleur, een offertelijst in plaats van een winkelmand, en alle 625 oude adressen bewaard of doorgestuurd.',
+    kort:
+      'Handgemaakte teakhouten meubels, gekozen uit de collectie of op maat getekend. Teakhuis verkoopt sinds het sluiten van de showrooms alleen nog online, en de oude webshop liet dat niet zien.',
+    beeldAlt: 'De homepage van teakhuis.nl met een teakhouten meubel in beeld.',
+    onderschrift: 'Productfoto’s op wit en sfeerfoto’s, elk op hun eigen manier getoond.',
+    resultaat: {
+      cijfer: '625 oude adressen',
+      periode: 'allemaal bewaard of doorgestuurd',
+      toelichting:
+        'Voor de livegang is de oude site helemaal doorgelopen. 418 adressen bestaan op de nieuwe site precies zo, 206 sturen door naar de best passende pagina. Alleen een tijdelijke winkelmandlink kon vervallen.',
+    },
+    opdracht: [
+      'De oude site noemde nog drie winkels en koopzondagen, terwijl de showrooms al jaren dicht zijn. Op productpagina’s stond een oud adres, de nieuwste blog was van 2017 en er waren geen bel- of WhatsApp-knoppen.',
+      'De opdracht was een site met de rust en de sfeer van de meubels zelf, alle producten van de oude webshop op betere pagina’s, en een beheer waarmee Teakhuis zelf producten toevoegt en weghaalt.',
+    ],
+    keuzes: [
+      {
+        titel: 'Je eigen maat',
+        tekst:
+          'Op elke productpagina kies je een standaardmaat of vul je een eigen breedte, diepte en hoogte in, met de houtkleur erbij. De indicatieprijs rekent mee, en de laagste prijs is altijd de vanaf-prijs.',
+      },
+      {
+        titel: 'Offertelijst in plaats van winkelmand',
+        tekst:
+          'Teakhouten meubels worden op bestelling gemaakt. Daarom zet je ze in een offertelijst met maat en kleur, en verstuur je die als aanvraag. Of je stuurt meteen een WhatsApp.',
+      },
+      {
+        titel: 'Webshop op dezelfde adressen',
+        tekst:
+          'Categorieen en producten staan op dezelfde adressen als in de oude webshop. Wat Google al kende, blijft werken.',
+      },
+      {
+        titel: 'Zelf beheren en ordenen',
+        tekst:
+          'Teakhuis zet producten er zelf op, verbergt ze of haalt ze weg, en sleept ze in de volgorde waarin ze op de site moeten staan.',
+      },
+      {
+        titel: 'Geen cookies',
+        tekst: 'Lettertypen en beelden komen van de site zelf, en er zijn geen trackers. Geen cookiemelding nodig.',
+      },
+    ],
+    techniek: {
+      stack: ['Astro', 'Tailwind CSS', 'GitHub Pages', 'Sveltia CMS'],
+      waarom:
+        'Ruim vierhonderd productpagina’s als statische HTML. Snel op een telefoon, geen server die onderhoud vraagt, en de productgegevens als losse bestanden die Teakhuis zelf beheert.',
+    },
+    meting: {
+      tekst: 'Gemeten bij de oplevering in november 2026, mobiel, met Lighthouse, op de homepage.',
+      scores: [
+        { label: 'Prestaties', waarde: 91 },
+        { label: 'Toegankelijkheid', waarde: 100 },
+        { label: 'Best practices', waarde: 100 },
+        { label: 'SEO', waarde: 100 },
+      ],
+      extra: 'Productpagina’s scoren 98 op prestaties.',
+    },
+    afsluiter: 'De collectie staat online. Kies een meubel en een maat, en vraag een offerte aan.',
   },
 };
