@@ -291,6 +291,19 @@ export const projecten = [
     alt: 'De website van Zonweringsbedrijf Noordenweg in Ridderkerk.',
   },
   {
+    sleutel: 'teakhuis',
+    stack: [] as string[],
+    naam: 'Teakhuis',
+    domein: 'teakhuis.nl',
+    url: 'https://teakhuis.nl' as string | null,
+    verslag: '/werk/teakhuis/',
+    soort: 'Website met webshop',
+    tekst:
+      'Handgemaakte teakhouten meubels van duurzaam hout. Kiezen uit de collectie of een meubel op maat laten tekenen, zonder meerprijs.',
+    feit: 'Teakhouten meubels sinds 2007',
+    alt: 'De nieuwe website van Teakhuis, teakhouten meubels op maat.',
+  },
+  {
     sleutel: 'slobtuinen',
     stack: [] as string[],
     naam: 'Slob Tuinen',
@@ -339,6 +352,18 @@ export const projecten = [
       'Oude kasten van teakhout uit India, persoonlijk uitgezocht door Klaas Hoekstra en rechtstreeks geimporteerd. Zestig tot meer dan honderd jaar oud, en elke kast is een ander exemplaar.',
     feit: 'Winkel op de Kaasmarkt in Leiden',
     alt: 'De nieuwe website van Kast van Klaas, oude India-kasten in Leiden.',
+  },
+  {
+    sleutel: 'zus-en-zo',
+    stack: [] as string[],
+    naam: 'Lunchcafé Zus & Zo',
+    domein: 'lunchcafezusenzo.nl',
+    url: 'https://www.lunchcafezusenzo.nl' as string | null,
+    soort: 'Website met reserveringssysteem',
+    tekst:
+      'Lunchcafé aan het Raadhuisplein in Etten-Leur. Lunch, high tea en vrijdagavonddiner, met een eigen reserveringsmodule zodat gasten online een tafel vastleggen.',
+    feit: 'Raadhuisplein 37, Etten-Leur',
+    alt: 'De nieuwe website van Lunchcafé Zus & Zo in Etten-Leur.',
   },
   {
     sleutel: 'bei-couture',
@@ -391,31 +416,6 @@ export const projecten = [
     alt: 'De website van Aroma Lunchroom in Gorinchem.',
   },
   {
-    sleutel: 'teakhuis',
-    stack: [] as string[],
-    naam: 'Teakhuis',
-    domein: 'teakhuis.nl',
-    url: 'https://teakhuis.nl' as string | null,
-    verslag: '/werk/teakhuis/',
-    soort: 'Website met webshop',
-    tekst:
-      'Handgemaakte teakhouten meubels van duurzaam hout. Kiezen uit de collectie of een meubel op maat laten tekenen, zonder meerprijs.',
-    feit: 'Teakhouten meubels sinds 2007',
-    alt: 'De nieuwe website van Teakhuis, teakhouten meubels op maat.',
-  },
-  {
-    sleutel: 'zus-en-zo',
-    stack: [] as string[],
-    naam: 'Lunchcafé Zus & Zo',
-    domein: 'lunchcafezusenzo.nl',
-    url: 'https://www.lunchcafezusenzo.nl' as string | null,
-    soort: 'Website met reserveringssysteem',
-    tekst:
-      'Lunchcafé aan het Raadhuisplein in Etten-Leur. Lunch, high tea en vrijdagavonddiner, met een eigen reserveringsmodule zodat gasten online een tafel vastleggen.',
-    feit: 'Raadhuisplein 37, Etten-Leur',
-    alt: 'De nieuwe website van Lunchcafé Zus & Zo in Etten-Leur.',
-  },
-  {
     sleutel: 'donker-en-blond',
     stack: [] as string[],
     naam: 'Donker & Blond',
@@ -427,7 +427,8 @@ export const projecten = [
       'Gezellige lunchroom in winkelstraat Hof van den Houte in Etten-Leur. Koffie, lekkernijen, lunch en op vrijdag burgers, met twee terrassen en een grote speelhoek.',
     feit: 'Binnenkort live',
     alt: 'De nieuwe website van lunchroom Donker & Blond in Etten-Leur.',
-  },  {
+  },
+  {
     sleutel: 'hajdari-boten',
     stack: [] as string[],
     naam: 'Hajdari Boot en Polyester Service',
