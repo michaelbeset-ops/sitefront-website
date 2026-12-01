@@ -1,6 +1,7 @@
 ---
 import ContactForm from './islands/ContactForm.vue';
 import { bedrijf, projectTypes } from '../data/site';
+import { telHref, phoneDisplay, whatsappHref } from '../lib/site';
 
 const sleutel = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 ---
@@ -28,6 +29,29 @@ const sleutel = import.meta.env.PUBLIC_WEB3FORMS_KEY;
               </a>
             </dd>
           </div>
+          {telHref && (
+            <div>
+              <dt class="text-sm text-white/60">Bellen of appen</dt>
+              <dd class="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a
+                  class="font-display text-lg font-bold text-white underline decoration-accent decoration-2 underline-offset-4"
+                  href={telHref}
+                >
+                  {phoneDisplay}
+                </a>
+                {whatsappHref && (
+                  <a
+                    class="text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white"
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Stuur een WhatsApp
+                  </a>
+                )}
+              </dd>
+            </div>
+          )}
           <div>
             <dt class="text-sm text-white/60">Werkgebied</dt>
             <dd class="mt-0.5 text-white">{bedrijf.plaats} en omstreken</dd>

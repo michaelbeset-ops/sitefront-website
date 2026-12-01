@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { bedrijf, navigatie } from '../data/site';
+import { telHref, phoneDisplay } from '../lib/site';
 
 const jaar = new Date().getFullYear();
 ---
@@ -53,6 +54,16 @@ const jaar = new Date().getFullYear();
               {bedrijf.email}
             </a>
           </li>
+          {telHref && (
+            <li>
+              <a
+                class="underline decoration-white/30 underline-offset-4 transition-colors duration-150 hover:text-white"
+                href={telHref}
+              >
+                {phoneDisplay}
+              </a>
+            </li>
+          )}
           <li>KvK {bedrijf.kvk}</li>
           {bedrijf.btw && <li>BTW {bedrijf.btw}</li>}
         </ul>
