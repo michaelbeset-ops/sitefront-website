@@ -1,0 +1,131 @@
+---
+import { getImage } from 'astro:assets';
+import posterBreedSrc from '../assets/showreel/poster-breed.jpg';
+import posterMobielSrc from '../assets/showreel/poster-mobiel.jpg';
+
+/**
+ * Showreel bovenaan Werk. Dezelfde video als op LinkedIn, in twee formaten:
+ * breed (16:9) vanaf md, staand (4:5) op de telefoon. Er wordt er altijd
+ * maar een getoond, de ander staat op display:none.
+ *
+ * Snelheid: preload="none", dus de browser haalt de video pas op als iemand
+ * op afspelen drukt. Tot dan laadt alleen de poster (een geoptimaliseerde
+ * webp). De homepage blijft zo even snel als zonder video.
+ *
+ * De grote oranje knop start de video met geluid en verdwijnt dan, daarna
+ * zijn het gewoon de knoppen van de browser.
+ */
+const posterBreed = await getImage({ src: posterBreedSrc, width: 1600, format: 'webp', quality: 78 });
+const posterMobiel = await getImage({ src: posterMobielSrc, width: 900, format: 'webp', quality: 78 });
+---
+
+<div data-reveal class="showreel mx-auto w-full max-w-page px-5 md:px-8 xl:px-10">
+  <p class="label text-accent-ink">Portfolio</p>
+  <h2 class="text-4xl text-ink mt-4 font-heavy">Ons werk in <span class="text-accent-ink">nog geen minuut.</span></h2>
+
+  <div class="speler mt-8 md:mt-10">
+    <video
+      data-video
+      class="speler-video speler-breed"
+      src="/video/portfolio-breed.mp4"
+      poster={posterBreed.src}
+      preload="none"
+      playsinline
+      width="1280"
+      height="720"
+      aria-label="Showreel van Sitefront: vijf websites met hun resultaten"
+    ></video>
+    <video
+      data-video
+      class="speler-video speler-staand"
+      src="/video/portfolio-mobiel.mp4"
+      poster={posterMobiel.src}
+      preload="none"
+      playsinline
+      width="720"
+      height="900"
+      aria-label="Showreel van Sitefront: vijf websites met hun resultaten"
+    ></video>
+
+    <button type="button" data-start class="speler-knop" aria-label="Video afspelen met geluid">
+      <span class="speler-rond" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="size-9" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"></path></svg>
+      </span>
+      <span class="speler-chip" aria-hidden="true">0:46 &middot; met geluid</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .speler {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-navy-deep);
+    box-shadow: 0 40px 80px -30px #0a2a5e8c;
+  }
+  .speler-video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .speler-breed { display: none; aspect-ratio: 16 / 9; }
+  .speler-staand { aspect-ratio: 4 / 5; }
+  @media (min-width: 48rem) {
+    .speler-breed { display: block; }
+    .speler-staand { display: none; }
+  }
+  .speler-knop {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: linear-gradient(180deg, #05163400 55%, #0516348c);
+  }
+  .speler-rond {
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 0.75rem #f8711640, 0 20px 40px -10px #00000080;
+    transition: transform 0.2s ease;
+  }
+  .speler-rond svg { margin-left: 0.25rem; }
+  .speler-knop:hover .speler-rond,
+  .speler-knop:focus-visible .speler-rond { transform: scale(1.06); }
+  .speler-knop:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+  .speler-chip {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.1rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font: 600 0.875rem/1 var(--font-body);
+    color: #fff;
+    background: #00000073;
+  }
+  .speler.speelt .speler-knop { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .speler-rond { transition: none; }
+  }
+</style>
+
+<script>
+  for (const speler of document.querySelectorAll<HTMLElement>('.speler')) {
+    const knop = speler.querySelector<HTMLButtonElement>('[data-start]');
+    knop?.addEventListener('click', () => {
+      const video = [...speler.querySelectorAll<HTMLVideoElement>('[data-video]')].find(
+        (v) => getComputedStyle(v).display !== 'none',
+      );
+      if (!video) return;
+      speler.classList.add('speelt');
+      video.controls = true;
+      video.play();
+      video.focus();
+    });
+  }
+</script>

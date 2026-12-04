@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import SectionHead from './SectionHead.astro';
+import Showreel from './Showreel.astro';
 import { projecten } from '../data/site';
 
 /**
@@ -72,7 +73,9 @@ for (const [pad, mod] of Object.entries(bestanden)) {
     </form>
   </dialog>
 
-  <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-10">
+  <Showreel />
+
+  <div class="mx-auto mt-20 w-full max-w-page px-5 md:mt-28 md:px-8 xl:px-10">
     <SectionHead
       label="Werk"
       titel="Opgeleverd en in gebruik"
