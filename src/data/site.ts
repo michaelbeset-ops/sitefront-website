@@ -366,6 +366,18 @@ export const projecten = [
     alt: 'De nieuwe website van Lunchcafé Zus & Zo in Etten-Leur.',
   },
   {
+    sleutel: 'het-handelshuis',
+    stack: [] as string[],
+    naam: 'Het Handelshuis',
+    domein: 'het-handelshuis.nl',
+    url: 'https://www.het-handelshuis.nl/' as string | null,
+    soort: 'Website',
+    tekst:
+      'Meubelwinkel in Kaatsheuvel met 1500 m² aan sta-op stoelen, relaxstoelen, hoekbanken, bankstellen en mango houten meubels. Veel op voorraad en direct mee, of op maat en in uw kleur.',
+    feit: '1500 m² showroom in Kaatsheuvel',
+    alt: 'De nieuwe website van Het Handelshuis in Kaatsheuvel.',
+  },
+  {
     sleutel: 'bei-couture',
     stack: [] as string[],
     naam: 'Bei Couture',
@@ -427,19 +439,6 @@ export const projecten = [
       'Gezellige lunchroom in winkelstraat Hof van den Houte in Etten-Leur. Koffie, lekkernijen, lunch en op vrijdag burgers, met twee terrassen en een grote speelhoek.',
     feit: 'Binnenkort live',
     alt: 'De nieuwe website van lunchroom Donker & Blond in Etten-Leur.',
-  },
-  {
-    sleutel: 'het-handelshuis',
-    stack: [] as string[],
-    naam: 'Het Handelshuis',
-    domein: 'binnenkort online',
-    url: null as string | null,
-    soort: 'Website',
-    status: 'preview' as const,
-    tekst:
-      'Meubelwinkel in Kaatsheuvel met 1500 m² aan hoekbanken, bankstellen, relaxstoelen en mango houten meubels. Veel op voorraad en direct mee.',
-    feit: 'Binnenkort live',
-    alt: 'De nieuwe website van Het Handelshuis in Kaatsheuvel.',
   },
 ];
 
