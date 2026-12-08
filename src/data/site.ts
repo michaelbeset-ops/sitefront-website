@@ -757,6 +757,41 @@ export const afvalmeldpunt = {
     'Het systeem is gebouwd en de site staat live. Afvalmeldpunt wordt nu bij de eerste gemeenten ingevoerd.',
 };
 
+/**
+ * Waar het werk staat. De kaart in Werkgebied.astro rekent zelf uit waar
+ * een stip komt, dus een nieuw project in een nieuwe plaats voeg je hier
+ * toe en verder nergens.
+ *
+ * De coördinaten komen van de Wikipedia-pagina van elke plaats. Ze hoeven
+ * niet op de meter te kloppen, wél onderling: staat Gorinchem links van
+ * Dordrecht, dan ziet iedereen uit de regio dat het niet klopt.
+ */
+export const werkgebied = {
+  plaatsen: [
+    { naam: 'Monster', lat: 52.0286, lon: 4.1728, projecten: ['Lunchroom Rosí'] },
+    { naam: 'Rotterdam', lat: 51.9167, lon: 4.5, projecten: ['Bei Couture'] },
+    { naam: 'Leerdam', lat: 51.8939, lon: 5.0914, projecten: ['Slob Tuinen'] },
+    { naam: 'Ridderkerk', lat: 51.87, lon: 4.6006, projecten: ['Zonweringsbedrijf Noordenweg'] },
+    { naam: 'Gorinchem', lat: 51.8306, lon: 4.9742, projecten: ['Aroma Lunchroom'] },
+    // Thuisbasis: hier zit Sitefront zelf, vandaar de lijnen vanaf deze stip.
+    { naam: 'Dordrecht', lat: 51.8, lon: 4.6667, thuis: true, projecten: ['Den Witten Haen'] },
+    { naam: 'Kerkdriel', lat: 51.7711, lon: 5.3367, projecten: ['Hajdari Boot en Polyester Service'] },
+    { naam: 'Kaatsheuvel', lat: 51.6564, lon: 5.0303, projecten: ['Het Handelshuis'] },
+    { naam: 'Etten-Leur', lat: 51.5706, lon: 4.6356, projecten: ['Lunchcafé Zus & Zo', 'Donker & Blond'] },
+  ],
+
+  /**
+   * Werk dat niet aan één plaats hangt. Zonder deze regel lijkt het alsof
+   * het werkgebied ophoudt bij de stippen, en dat is niet zo.
+   */
+  landelijk: [
+    { naam: 'B-Advice', waar: 'actief in ruim veertig gemeenten' },
+    { naam: 'Afvalmeldpunt', waar: 'meldsysteem voor containers, landelijk' },
+    { naam: 'PlayerPath', waar: 'platform voor voetbalscholen, landelijk' },
+    { naam: 'Brillen bij u thuis', waar: 'opticien aan huis, midden en zuid Nederland' },
+  ],
+};
+
 export const citaat = {
   bevestigd: false,
   tekst:
