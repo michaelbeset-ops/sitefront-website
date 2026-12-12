@@ -452,7 +452,21 @@ export const projecten = [
       'Verkoop, onderhoud en reparatie van tuin- en parkmachines in Krabbendijke, met showroom en werkplaats aan de Zuidweg. Geen vervoer? Cor haalt de machine op en brengt hem na het onderhoud terug.',
     feit: 'Binnenkort live',
     alt: 'De nieuwe website van CS Tuinmachines in Krabbendijke.',
+  },  {
+    sleutel: 'suntec-zonwering',
+    stack: [] as string[],
+    naam: 'Suntec Zonwering',
+    // Vul domein en url in zodra de site live staat, en haal status weg.
+    domein: 'binnenkort online',
+    url: null as string | null,
+    soort: 'Website',
+    status: 'preview' as const,
+    tekst:
+      'Familiebedrijf in Zoeterwoude, sinds 1998. Zonneschermen, markiezen, screens, rolluiken, raamdecoratie en horren voor Leiden en omgeving, met montage door eigen monteurs.',
+    feit: 'Binnenkort live',
+    alt: 'De nieuwe website van Suntec Zonwering in Zoeterwoude.',
   },
+
 ];
 
 /**
