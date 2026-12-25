@@ -316,6 +316,18 @@ export const projecten = [
     alt: 'De nieuwe website van Lunchcafé Zus & Zo in Etten-Leur.',
   },
   {
+    sleutel: 'rosi',
+    stack: [] as string[],
+    naam: 'Lunchroom Rosí',
+    domein: 'lunchroomrosi.nl',
+    url: 'https://lunchroomrosi.nl',
+    soort: 'Website',
+    tekst:
+      'Lunchroom in het hart van Monster, begonnen als de droom van Fay. Verse koffie, huisgemaakte lunch, taart uit eigen oven en wine nights.',
+    feit: 'Molenstraat 35, Monster',
+    alt: 'De website van Lunchroom Rosí in Monster.',
+  },
+  {
     sleutel: 'slobtuinen',
     stack: [] as string[],
     naam: 'Slob Tuinen',
@@ -427,18 +439,6 @@ export const projecten = [
       'De opticien aan huis. Oogmeting en advies bij mensen thuis, door midden en zuid Nederland, voor wie niet makkelijk naar een winkel kan.',
     feit: 'Midden en zuid Nederland',
     alt: 'De website van Brillen bij u thuis, de opticien aan huis.',
-  },
-  {
-    sleutel: 'rosi',
-    stack: [] as string[],
-    naam: 'Lunchroom Rosí',
-    domein: 'lunchroomrosi.nl',
-    url: 'https://lunchroomrosi.nl',
-    soort: 'Website',
-    tekst:
-      'Lunchroom in het hart van Monster, begonnen als de droom van Fay. Verse koffie, huisgemaakte lunch, taart uit eigen oven en wine nights.',
-    feit: 'Molenstraat 35, Monster',
-    alt: 'De website van Lunchroom Rosí in Monster.',
   },
   {
     sleutel: 'suntec-zonwering',
