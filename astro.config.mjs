@@ -90,8 +90,8 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        // Het contactformulier verstuurt via Web3Forms.
-        "connect-src 'self' https://api.web3forms.com",
+        // Het contactformulier verstuurt via Web3Forms, de aanvragenteller staat op eigen hosting.
+        "connect-src 'self' https://api.web3forms.com https://formulier.sitefront.nl",
         "form-action 'self' https://api.web3forms.com",
         "base-uri 'self'",
         "object-src 'none'",
