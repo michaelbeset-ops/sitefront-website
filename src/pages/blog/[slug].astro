@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Check from '../../components/Check.astro';
+import { articleNode, breadcrumbNode } from '../../lib/schema';
+import { artikelen, datumNL } from '../../data/blog';
+
+export function getStaticPaths() {
+  return artikelen.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+
+const { a } = Astro.props;
+const pad = `/blog/${a.slug}/`;
+
+/** [tekst](/pad/) wordt een link, de rest wordt veilig als tekst gezet. */
+const veilig = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rijk = (s: string) =>
+  veilig(s).replace(
+    /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g,
+    '<a href="$2" class="text-accent-ink underline decoration-2 underline-offset-4 hover:text-ink">$1</a>',
+  );
+---
+
+<BaseLayout
+  title={a.metaTitel}
+  description={a.omschrijving}
+  schema={[
+    articleNode({
+      path: pad,
+      title: a.kop,
+      description: a.omschrijving,
+      image: '/og.png',
+      datePublished: a.datum,
+      dateModified: a.bijgewerkt,
+      author: 'Michael Beset',
+      authorUrl: '/over-ons/',
+    }),
+    breadcrumbNode([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog/' },
+      { name: a.kop, path: pad },
+    ]),
+  ]}
+>
+  <SiteHeader />
+
+  <main>
+    <article>
+      <header id="main" class="bg-brand rounded-b-[2rem] md:rounded-b-[3rem]">
+        <div class="mx-auto w-full max-w-page px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-20 xl:px-10">
+          <div class="mx-auto max-w-3xl">
+            <a href="/blog/" class="label ease-soft text-white/70 transition-colors duration-150 hover:text-white">
+              <span aria-hidden="true">&larr;</span> Alle artikelen
+            </a>
+            <h1 class="text-4xl mt-6 font-heavy text-balance text-white">{a.kop}</h1>
+            <p class="mt-6 text-base text-white/70">
+              Door <a href="/over-ons/" class="text-white underline decoration-white/40 underline-offset-4">Michael Beset</a> op{' '}
+              <time datetime={a.datum}>{datumNL(a.datum)}</time>
+              {a.bijgewerkt && <>, bijgewerkt op <time datetime={a.bijgewerkt}>{datumNL(a.bijgewerkt)}</time></>}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div class="bg-paper py-14 md:py-20">
+        <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-10">
+          <div class="mx-auto max-w-3xl">
+            <p class="text-ink text-xl leading-[1.6] font-medium">{a.intro}</p>
+            {
+              a.blokken.map((b) =>
+                b.soort === 'h2' ? (
+                  <h2 class="text-ink mt-12 text-2xl font-black text-balance">{b.tekst}</h2>
+                ) : b.soort === 'p' ? (
+                  <p class="text-body mt-4 text-lg leading-[1.7]" set:html={rijk(b.tekst)} />
+                ) : (
+                  <ul class="mt-5 space-y-3">
+                    {b.punten.map((punt) => (
+                      <li class="text-body flex gap-3 text-lg leading-[1.6]">
+                        <Check class="text-mint mt-1.5 shrink-0" />
+                        <span set:html={rijk(punt)} />
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              )
+            }
+
+            <div class="border-line-soft bg-sand mt-16 rounded-xl border p-7 md:p-9">
+              <h2 class="text-ink text-xl font-black">Twijfel je wat bij jou past?</h2>
+              <p class="text-body mt-3 text-lg leading-[1.6]">
+                Vertel me waar het schuurt. Ik zeg het ook als je beter een pakket kunt nemen.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href="/#contact"
+                  class="bg-accent text-ink shadow-btn font-display ease-soft rounded-full px-5 py-2.5 text-base font-bold transition-colors duration-150 hover:bg-white"
+                >
+                  Plan een gesprek
+                </a>
+                <a href={a.dienst.href} class="text-accent-ink font-display text-base font-bold underline decoration-2 underline-offset-4 hover:text-ink">
+                  {a.dienst.label}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
