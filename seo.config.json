@@ -113,6 +113,10 @@
     {
       "name": "Over Sitefront",
       "path": "/over-ons/"
+    },
+    {
+      "name": "Blog, uitleg over software en websites",
+      "path": "/blog/"
     }
   ],
   "ignorePaths": [

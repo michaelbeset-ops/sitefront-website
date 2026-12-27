@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { breadcrumbNode } from '../../lib/schema';
+import { artikelen, datumNL } from '../../data/blog';
+---
+
+<BaseLayout
+  title="Blog over software en websites"
+  description="Uitleg over software op maat, websites en koppelingen voor ondernemers. Geschreven door Michael Beset van Sitefront uit Dordrecht, zonder vaktaal."
+  pageType="CollectionPage"
+  schema={breadcrumbNode([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+  ])}
+>
+  <SiteHeader />
+
+  <main>
+    <section id="main" class="bg-brand rounded-b-[2rem] md:rounded-b-[3rem]">
+      <div class="mx-auto w-full max-w-page px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-20 xl:px-10">
+        <h1 class="text-4xl max-w-3xl font-heavy text-balance text-white">Uitleg over software en websites</h1>
+        <p class="mt-5 max-w-2xl text-xl leading-[1.55] text-white/80">
+          Vragen die ondernemers stellen voordat ze iets laten bouwen, met een antwoord waar je wat aan hebt.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-paper py-14 md:py-20">
+      <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-10">
+        <ul class="max-w-3xl">
+          {
+            artikelen.map((a) => (
+              <li class="border-line-soft border-b py-8 first:pt-0 last:border-b-0">
+                <time datetime={a.datum} class="text-body text-sm">{datumNL(a.datum)}</time>
+                <h2 class="mt-2 text-2xl font-black text-balance">
+                  <a href={`/blog/${a.slug}/`} class="text-ink underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-accent">
+                    {a.kop}
+                  </a>
+                </h2>
+                <p class="text-body mt-3 text-lg leading-[1.6]">{a.omschrijving}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
