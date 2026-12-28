@@ -914,7 +914,7 @@ export const verslagen = {
     gebouwd: 'Astro en Tailwind',
     label: 'Website, in opdracht gebouwd',
     h1: 'Kast van Klaas: elke kast een eigen pagina',
-    title: 'Kast van Klaas Leiden, site voor India-kasten',
+    title: 'Website voor Kast van Klaas, India-kasten in Leiden',
     description:
       'De nieuwe site van Kast van Klaas in Leiden: 212 kasten met een eigen pagina, drie talen, 283 oude adressen doorgestuurd en 106 klikken uit Google in de eerste weken.',
     kort:
@@ -983,7 +983,7 @@ export const verslagen = {
     gebouwd: 'Astro en Tailwind',
     label: 'Website, in opdracht gebouwd',
     h1: 'Bei Couture: van gehackte site naar een schoon atelier',
-    title: 'Bei Couture Rotterdam, site voor een bruidsatelier',
+    title: 'Website voor Bei Couture, bruidsatelier in Rotterdam',
     description:
       'De nieuwe site van bruidsatelier Bei Couture in Rotterdam: de gehackte WordPress-site vervangen, zes dienstpagina’s, een afspraakvragenlijst via WhatsApp en alle pagina’s in Google.',
     kort:
@@ -1051,7 +1051,7 @@ export const verslagen = {
     gebouwd: 'Astro en Tailwind',
     label: 'Website, in opdracht gebouwd',
     h1: 'Teakhuis: een meubelcatalogus waar je je eigen maat kiest',
-    title: 'Teakhuis, site voor teakhouten meubels op maat',
+    title: 'Website voor Teakhuis, teakhouten meubels op maat',
     description:
       'De nieuwe site van Teakhuis: 400 teakhouten meubels met eigen maat en houtkleur, een offertelijst in plaats van een winkelmand, en alle 625 oude adressen bewaard of doorgestuurd.',
     kort:
