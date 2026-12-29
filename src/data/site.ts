@@ -294,14 +294,13 @@ export const projecten = [
     sleutel: 'cs-tuinmachines',
     stack: [] as string[],
     naam: 'CS Tuinmachines',
-    domein: 'binnenkort online',
-    url: null as string | null,
+    domein: 'cstuinmachines.nl',
+    url: 'https://cstuinmachines.nl',
     soort: 'Website',
-    status: 'preview' as const,
     tekst:
       'Verkoop, onderhoud en reparatie van tuin- en parkmachines in Krabbendijke, met showroom en werkplaats aan de Zuidweg. Geen vervoer? Cor haalt de machine op en brengt hem na het onderhoud terug.',
-    feit: 'Binnenkort live',
-    alt: 'De nieuwe website van CS Tuinmachines in Krabbendijke.',
+    feit: 'Showroom in Krabbendijke',
+    alt: 'De website van CS Tuinmachines in Krabbendijke.',
   },
   {
     sleutel: 'zus-en-zo',
