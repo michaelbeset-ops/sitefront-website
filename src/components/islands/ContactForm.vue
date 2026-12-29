@@ -95,6 +95,7 @@ async function verstuur() {
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || data.success !== true) throw new Error(String(res.status));
     verzonden.value = true;
+    document.dispatchEvent(new CustomEvent('sf:aanvraag'));
   } catch {
     fout.value = 'Versturen lukte niet. Mail me gerust rechtstreeks.';
   } finally {
